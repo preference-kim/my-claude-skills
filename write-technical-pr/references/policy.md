@@ -37,26 +37,47 @@ The description alone must let a reviewer understand the situation, the intent,
 the analysis behind the change, and its rationale. A PR comment or linked page
 can supplement it but cannot carry what the review decision needs.
 
-Carry the flow of these sections in bullets; use a short paragraph only for
-context a bullet cannot hold:
+Give the description these sections in this order. Carry their flow in bullets;
+use a short paragraph only for context a bullet cannot hold:
 
-- **Summary:** three titled bullets (problem, change, result), titled in the
-  Summary's language and each at most two sentences. The problem bullet gives the
-  background problem and the goal, the change bullet the core change, and the
-  result bullet the outcome within this PR's scope: an optimization's speedup, or
-  for a bug fix, briefly what was fixed and how. Keep the qualifier that bounds
-  each claim, such as its condition or whether it was measured or derived from
-  code. Leave revisions, runs, and which commit passed which check to the owning
-  section.
-- **Change chapters:** one or more chapters explain the changes, each headed for
-  the change it explains. For each, state how Base behaves, what this PR changes,
+- **Summary:** exactly one opening sentence, then three titled bullets (problem,
+  change, result). That single sentence, not a paragraph, states the PR's core
+  change together with the background that prompted it and its result, so a
+  reader who stops there knows what the PR does and why; secondary changes wait
+  for the bullets. Title the bullets in the Summary's language and keep
+  each to at most two sentences. The problem bullet gives the background
+  problem, why it is a problem (what goes wrong, and for which reader, user, or
+  work, while it remains), and the goal. The change bullet gives the core
+  change, and the result bullet the outcome within this PR's scope: an
+  optimization's speedup, or for a bug fix, briefly what was fixed and how. Keep
+  the qualifier that bounds each claim, such as its condition or whether it was
+  measured or derived from code. Leave revisions, runs, and which commit passed
+  which check to the owning section.
+- **Changes:** `## Changes` opens with a numbered list that names each change in
+  one line, before the first change section. One section per change follows,
+  titled with the same number and name (`### 1. <change>`), so a reader sees
+  each change separately. In each, state how Base behaves, what this PR changes,
   and why. Give changes of different kinds, such as a feature, an interim
-  workaround, and a bug fix found during the work, separate chapters. A one-line
-  fix needs one short chapter.
+  workaround, and a bug fix found during the work, separate sections. A PR with
+  one change keeps one short section and needs neither the list nor a number.
 - **Other changes:** one brief `## Other changes` section lists changes outside
   the main issue, each with its reason. Omit it when there are none.
-- **Evidence:** results and validation sections, headed for their content, hold
-  what the review decision needs.
+- **Validation and Results:** `## Validation and Results` holds the checks and
+  results the review decision needs, in subsections headed for their content
+  when there are several.
+- **Open problems:** optional `## Open problems` lists what this PR leaves
+  unresolved and the reader's decision or later work depends on: material
+  remaining failures, evidence gaps, and limitations, each with the behavior or
+  claim it affects. Omit it when there are none.
+- **References:** optional `## References`, always the last section, lists the
+  sources a reader may need to open, such as related PRs, issues, and
+  documents, each with what it establishes. A citation still sits beside the
+  claim it supports. Omit the section when there are none.
+
+Do not string long sentences together. Put one point in a paragraph or bullet.
+Use a list for parallel parts and for steps, and a table for a comparison, so
+that a reader finds a fact from the headings and the first words of each item.
+Split an item that carries several points into separate items or sub-bullets.
 
 When the repository spans several software layers or components, name the layer
 of each background item and change, using the layer names the repository's
@@ -182,10 +203,17 @@ the entire description. Cite shared, accessible sources for evidence.
 
 For experiments, quantitative claims, correctness coverage, performance comparisons,
 or figures, read [evidence contracts](evidence.md) before reporting them.
-Report change-specific results and material remaining failures, evidence gaps,
-and limitations. Omit routine author verification, including rebase checks,
-build-success statements, host-test counts, and empty validation sections.
-This reporting rule does not waive required checks.
+Report change-specific results, and put material remaining failures, evidence
+gaps, and limitations in Open problems. Omit routine author verification,
+including rebase checks, build-success statements, host-test counts, and empty
+validation sections. This reporting rule does not waive required checks.
+
+Write no defensive sentence. State what was checked and how, and stop there. A
+sentence that denies a check, cause, or scope the passage neither claims nor
+implies, such as adding that no simulation ran after a claim established by
+comparing documents, bounds no claim and interrupts the flow. Missing evidence
+is material only when a retained claim depends on it; state it as that claim's
+qualifier or in Open problems.
 
 Use words for approximations and words or an en dash for ranges. Bare `~` can pair
 across a GitHub body and strike through unrelated text. Escape literal tildes as
