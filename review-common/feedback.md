@@ -65,10 +65,12 @@ here. Qualify conclusions that depend on an unverified cause or unclear scope.
 
 ### Report actionable findings
 
-Keep one concrete, high-confidence finding per comment at the smallest relevant
-changed location. Explain its consequence, the proposed action, and what the
-cited sources establish. Say whether the PR needs the change before merge or
-it is a suggestion, and why. Omit speculative or style-only preferences. A review
+Keep one concrete, high-confidence finding per comment. For code-specific
+feedback, identify the smallest changed location responsible for the behavior.
+For PR-wide feedback, identify the claim or evidence it concerns. Explain the
+consequence, the proposed action, and what the cited sources establish.
+Say whether the PR needs the change before merge or it is a suggestion, and
+why. Omit speculative or style-only preferences. A review
 may have no findings. Preserve required prefixes and material uncertainty. Use
 connected prose and only the detail each finding needs.
 

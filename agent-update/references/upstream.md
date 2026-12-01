@@ -75,10 +75,11 @@ for isolated consumers. Read the referenced owner before changing that contract.
   CLI-managed authentication and child-only override removal, instead of an
   upstream static OAuth-token file.
 - **Review workflows:** both GitHub skills preserve local Git and write
-  boundaries. Unlike upstream chat-only review, `gh-review-other-pr` stores
-  validated concise Korean inline findings in the viewer's unsubmitted pending
-  review. Leaf reviewers/validation stay read-only; no other GitHub mutation
-  or submission is authorized. Preserve separate technical prose review, followed by
+  boundaries. Preserve `gh-review-other-pr`'s [feedback placement](../../gh-review-other-pr/SKILL.md#choose-where-feedback-belongs)
+  and [pending-review contract](../../gh-review-other-pr/references/pending-review.md)
+  when reconciling upstream changes. In that workflow, leaf reviewers and
+  validation stay read-only and GitHub writes stay within the viewer's
+  unsubmitted review. Preserve separate technical prose review, followed by
   `stop-bullshit` checks of material and feedback, including isolated prompts.
   Preserve AGENTS' ban on local paths in anything delivered beyond the user and
   its same-environment exception for the user's reports and handoffs. Upstream's
