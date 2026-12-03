@@ -7,8 +7,15 @@ description: Use when the user supplies text, in any language, meant as a prompt
 
 Turn the user's text, in any language, into an English prompt that another
 session can act on, shaped by the recipient model's prompting guidance, without
-growing it. The prompt is always English; the original language stays only
-where the recipient needs the original wording.
+growing it. The prompt is always English. Retain original-language wording in
+the prompt only where the recipient needs it literally.
+
+Write all user-facing text outside the fenced prompt in the user's language,
+including headings, supplement requests and their reasons, any notice that no
+supplements are needed, recipient guidance, and word-count and ratio labels.
+Follow an explicit reply-language choice. Otherwise use the language of the
+user's request, then the language established in the conversation, then the
+language of the supplied text.
 
 ## Entry conditions
 
