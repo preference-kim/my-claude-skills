@@ -68,11 +68,12 @@ claim in the PR description belongs in the body even when a changed line calls
 the optimized operation. Code links can support that request. Give each point
 one destination.
 
-In each Korean inline title, name the responsible component and the concrete
-failure, cost, coverage gap, or benefit, even when the line is in a test or caller.
-Include the condition that makes the claim true.
-When a passing test hides an implementation defect and both need changes, put
-the defect and what the test misses in the same title. Keep the proof in the body.
+Draft each inline title from the consequence that warrants the comment. Name
+the responsible component and the condition under which a result can be wrong,
+a cost is incurred, a claim cannot be verified, or a proposed change would help.
+For a test gap, name the wrong result the test could miss. Describe a possible
+regression conditionally. If the current implementation has the defect, name
+both the defect and what the test misses. Keep the proof in the body.
 
 ## Validate and store findings
 
@@ -87,9 +88,10 @@ Omit reviewer provenance and orchestration details. Run
 severity, rationale, references, and suggestions. Keep `path`, `line`, and `side`
 outside prose editing for inline comments. Then apply
 [stop-bullshit](../stop-bullshit/SKILL.md) to both the reviewed material and
-comments. After the final prose edit, read each title on its own. The author
-should be able to tell what needs fixing or what
-choice to reconsider, and why. Repeat the applicable checks after edits.
+comments. After the final prose edit, read each title without its body. If the
+author could identify only a mechanism, a passing check, or a requested edit,
+rewrite the title with the consequence the evidence supports. Repeat the
+applicable checks after edits.
 
 Before any GitHub write, read the [pending-review API contract](references/pending-review.md).
 Prepare the review body and inline threads, and recheck the head immediately
