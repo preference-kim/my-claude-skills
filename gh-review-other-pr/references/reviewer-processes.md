@@ -1,16 +1,14 @@
 # Reviewer processes
 
-Launch Codex from the repository root:
+Before launching, read the [shared Codex adapter](../../review-common/codex.md)
+for its command, sandbox and GitHub access. Before checking Claude
+authentication or launching, read the [shared Claude adapter](../../review-common/claude.md)
+for its command, authentication, model and fallback, permissions, and result
+handling. Launch both concurrently, each from the per-run directory with its
+prompt on stdin.
 
-```bash
-printf '%s\n' "$CODEX_REVIEW_PROMPT" |
-  codex exec --ephemeral --json -C "$REPO_ROOT" -
-```
-
-Before checking Claude authentication or launching, read the [shared Claude adapter](../../review-common/claude.md)
-for its command, authentication, model and fallback, trusted configuration, and
-result handling. Launch it concurrently with Codex and pass
-`$CLAUDE_REVIEW_PROMPT` on stdin.
-
-Both reviewers use this workflow's read-only permissions and the caller's security
-policy. Do not add approval or sandbox bypass flags.
+Both reviewers read the repository and GitHub and write to neither. Claude gets
+the adapter's read set. Codex's sandbox keeps the repository read-only, and its
+prompt says that no GitHub write is permitted. A reviewer that could not read
+the PR on GitHub did not complete its review. Do not add approval or sandbox
+bypass flags.

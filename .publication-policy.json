@@ -37,6 +37,7 @@
     "gh-stack/references/restructure.md",
     "humanizer",
     "review-common/claude.md",
+    "review-common/codex.md",
     "review-common/document-revision.md",
     "review-common/feedback.md",
     "simple-english",

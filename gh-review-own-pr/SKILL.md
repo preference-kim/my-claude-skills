@@ -57,14 +57,22 @@ establish quota exhaustion. This exception does not waive either CLI review.
 Start all non-skipped reviewers before waiting:
 
 - Unless skipped for confirmed quota exhaustion, request Copilot through the PR reviewer flow.
-- Launch fresh Codex and Claude leaf processes concurrently against the repository.
-  Read the [Claude adapter](../review-common/claude.md) before its launch.
+- Launch fresh Codex and Claude leaf processes concurrently, each from the
+  per-run directory. Before launch, read the [Codex adapter](../review-common/codex.md)
+  and the [Claude adapter](../review-common/claude.md): they give the command
+  and the access that lets a leaf read GitHub and post its comments. Claude
+  gets the comment set.
 - Give both leaves the URL, exact SHA, [finding contract](../review-common/feedback.md),
   resolved policy coverage state, and applicable policy contents and revisions.
   Supply the shared defect and improvement criteria and the contract's isolated
   context. Their only permitted writes are resolvable inline comments on changed
   lines of that SHA. Require `[Codex review]` or `[Claude review]` on every
   posted review body and inline comment.
+
+If a leaf finished its review and reports that only posting was blocked, post
+its findings unchanged with its prefix as inline threads on the recorded SHA
+and report the substitution. A leaf that could not read the PR on GitHub did
+not succeed.
 
 Each leaf must inspect directly without reading review-orchestration skills,
 delegating, or launching reviewers. All other actions are read-only, including
