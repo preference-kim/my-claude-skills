@@ -68,6 +68,11 @@ claim in the PR description belongs in the body even when a changed line calls
 the optimized operation. Code links can support that request. Give each point
 one destination.
 
+In the GitHub review body and in chat, reserve **Overall assessment** for a
+supported conclusion about whether the PR meets its goal. Put individual
+PR-wide findings under **Additional feedback**, even a single request. Attach
+severity markers only to individual findings. Omit empty sections.
+
 Draft each inline title from the consequence that warrants the comment. Name
 the responsible component and the condition under which a result can be wrong,
 a cost is incurred, a claim cannot be verified, or a proposed change would help.
@@ -106,9 +111,9 @@ edit and audit that text, update it within the pending review, and fetch it
 again. Follow the API contract for a failed write or head change.
 
 Report the reviewed SHA, pending review state and URL or ID when available,
-inline count, reviewer completion states, team policy source revision when
-available, coverage (applied, unavailable, or not applicable), and material
-residual risk. When the API contract directs PR-wide feedback to chat, give the
-user its full Korean text under **총평** and say whether GitHub saved it.
-Report the remaining verified comments by count.
+reviewer completion states, team policy source revision when available,
+coverage (applied, unavailable, or not applicable), and material residual risk.
+Count verified inline comments and additional PR-wide findings separately.
+When the API contract directs the review body to chat, give its full Korean
+text with the same section labels and say whether GitHub saved it.
 If neither code-specific nor PR-wide feedback remains, say so and create no review.
